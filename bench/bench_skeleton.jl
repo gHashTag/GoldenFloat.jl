@@ -2,7 +2,7 @@
 #
 # arXiv:2606.05017 -- https://arxiv.org/abs/2606.05017
 #
-# STATUS: [\Conj] SCAFFOLD ONLY -- no real benchmark numbers are present.
+# STATUS: [Conj] SCAFFOLD ONLY -- no real benchmark numbers are present.
 # All comparisons below are placeholders.  Real BenchmarkTools.jl runs
 # are planned for v0.2 (see issue #1).
 #
@@ -33,7 +33,7 @@
 # using BenchmarkTools
 # using GoldenFloat
 
-# -- Sample input generation (normalised, [\Conj] placeholder values) --
+# -- Sample input generation (normalised, [Conj] placeholder values) --
 # SMALL_INPUTS  = [2.0^(-10 + i/100.0) for i in 0:99]
 # MID_INPUTS    = [2.0^(0   + i/10.0)  for i in 0:99]
 # LARGE_INPUTS  = [2.0^(40  + i/10.0)  for i in 0:99]  # check FP8/posit limits
@@ -73,7 +73,7 @@
 #     # placeholder
 # end
 
-# -- Accuracy metric scaffold (ULP error, [\Conj]) --
+# -- Accuracy metric scaffold (ULP error, [Conj]) --
 # function ulp_error(rung, inputs)
 #     errors = Float64[]
 #     for x in inputs
@@ -83,7 +83,7 @@
 #     return errors
 # end
 
-# -- Results table stub ([\Conj] -- no real numbers) --
+# -- Results table stub ([Conj] -- no real numbers) --
 # Format   | Regime | Median latency (ns) | Mean ULP err | Max ULP err
 # ---------|--------|---------------------|--------------|------------
 # GF16     | SMALL  | PLACEHOLDER         | PLACEHOLDER  | PLACEHOLDER
@@ -92,7 +92,7 @@
 # FP8-E4M3 | SMALL  | PLACEHOLDER         | PLACEHOLDER  | PLACEHOLDER
 # posit16  | SMALL  | PLACEHOLDER         | PLACEHOLDER  | PLACEHOLDER
 #
-# All PLACEHOLDER values are [\Conj].  See issue #1 for the v0.2 plan to
+# All PLACEHOLDER values are [Conj].  See issue #1 for the v0.2 plan to
 # replace these with real BenchmarkTools.jl measurements.
 
 println("bench_skeleton.jl loaded.  No benchmarks executed (scaffold only).")

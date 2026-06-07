@@ -7,7 +7,7 @@
 #
 # v0.1 uses a Float64 shim: the input Float64 is reinterpreted via the
 # IEEE 754 exponent/mantissa decomposition, then re-biased to GF format.
-# This is a best-effort approximation only.  [\Conj -- accuracy not audited]
+# This is a best-effort approximation only.  [Conj -- accuracy not audited]
 #
 # Round-trip fidelity for GF16 on a small test set is checked in
 # test/runtests.jl.  Full accuracy validation is a v0.2 task.
@@ -23,7 +23,7 @@ For N >  128: returns BigInt.
 
 Sign bit is stored in the MSB (bit N of the returned integer).
 
-Implementation: Float64 shim (v0.1).  [\Conj -- accuracy not audited]
+Implementation: Float64 shim (v0.1).  [Conj -- accuracy not audited]
 Behaviour on NaN/Inf: propagated as all-ones exponent pattern (best-effort).
 """
 function encode(rung::GFRung, x::Float64)

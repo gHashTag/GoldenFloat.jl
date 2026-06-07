@@ -8,7 +8,7 @@
 #   m   = (N - 1) - e
 #   bias = 2^(e-1) - 1
 #
-# Status: ladder rule is [\Verified] for all 17 rungs.
+# Status: ladder rule is [Verified] for all 17 rungs.
 # GF512/GF1024 bias exceeds 2^128 -> stored as BigInt (symbolic only, no RTL).
 
 const PHI = (1.0 + sqrt(5.0)) / 2.0
@@ -19,7 +19,7 @@ const PHI = (1.0 + sqrt(5.0)) / 2.0
 Apply the closed-form golden-ratio ladder rule to total bit-width N.
 The sign bit is implicit (not counted in N).
 
-Status: [\\Verified] for all 17 canonical rungs.
+Status: [Verified] for all 17 canonical rungs.
 """
 function gf_ladder_rule(N::Int)
     e    = round(Int, (N - 1) / PHI^2)
@@ -72,7 +72,7 @@ const _RUNGS_RAW = [
     (:GF4,      4,    ""),
     (:GF6,      6,    ""),
     (:GF8,      8,    ""),
-    (:GF10,    10,    ""),
+    (:GF10,    10,    "e=3 (closed-form); some pre-pub tables had e=4 -- incorrect"),
     (:GF12,    12,    ""),
     (:GF14,    14,    ""),
     (:GF16,    16,    "FROZEN SILICON: 1+6+9 bias=31; see arXiv:2606.05017"),
@@ -84,8 +84,8 @@ const _RUNGS_RAW = [
     (:GF96,    96,    ""),
     (:GF128,  128,    "Corrected: 1+49+78 (not 1+48+79)"),
     (:GF256,  256,    "Symbolic bias only (>2^96); no RTL"),
-    (:GF512,  512,    "Symbolic bias only (>2^193); no RTL"),
-    (:GF1024,1024,    "Symbolic bias only (>2^387); no RTL"),
+    (:GF512,  512,    "e=195 (closed-form); symbolic bias only (>2^194); no RTL"),
+    (:GF1024,1024,    "e=391 (closed-form); symbolic bias only (>2^390); no RTL"),
 ]
 
 """
@@ -97,7 +97,7 @@ All (e, m, bias) triples are derived via `gf_ladder_rule`.
     julia> GoldenFloat.LADDER[:GF16]
     GFRung(:GF16, N=16, e=6, m=9, bias=31)
 
-Status: [\\Verified] -- closed-form rule produces the canonical table.
+Status: [Verified] -- closed-form rule produces the canonical table.
 """
 const LADDER = Dict{Symbol, GFRung}(
     name => begin

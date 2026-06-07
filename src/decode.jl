@@ -5,7 +5,7 @@
 # Inverse of encode.jl.  For N <= 128 the bit pattern is a UInt64/UInt128;
 # for N > 128 it is a BigInt.
 #
-# v0.1 uses a Float64 shim.  [\Conj -- accuracy not audited]
+# v0.1 uses a Float64 shim.  [Conj -- accuracy not audited]
 
 """
     decode(rung::GFRung, bits) -> Float64
@@ -14,7 +14,7 @@ Decode a GoldenFloat bit pattern back to the closest Float64.
 
 `bits` may be UInt64 or BigInt (see encode.jl).
 
-Implementation: Float64 shim (v0.1).  [\Conj -- accuracy not audited]
+Implementation: Float64 shim (v0.1).  [Conj -- accuracy not audited]
 """
 function decode(rung::GFRung, bits)
     N    = rung.N
